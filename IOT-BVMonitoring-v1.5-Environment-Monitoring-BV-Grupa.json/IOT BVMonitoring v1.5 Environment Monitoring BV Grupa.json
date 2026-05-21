@@ -1,0 +1,1945 @@
+{
+    "zabbix_export": {
+        "version": "7.0",
+        "template_groups": [
+            {
+                "uuid": "c9392c2dc7fc41ea9ae6ab967d61c55d",
+                "name": "BV Grupa"
+            },
+            {
+                "uuid": "7afc19dc5d7e4a7cba7e577cf7e0db88",
+                "name": "IOT devices"
+            },
+            {
+                "uuid": "7df96b18c230490a9a0a9e2307226338",
+                "name": "Templates"
+            }
+        ],
+        "templates": [
+            {
+                "uuid": "6460102fa26e460d84e51294e3335ed1",
+                "template": "IOT BVMonitoring v1.5 Environment Monitoring BV Grupa",
+                "name": "IOT BVMonitoring v1.5 Environment Monitoring BV Grupa",
+                "description": "Template for BVGrupa monitoring boards version2 since 2024\nVersion 1.0.1",
+                "groups": [
+                    {
+                        "name": "BV Grupa"
+                    },
+                    {
+                        "name": "IOT devices"
+                    },
+                    {
+                        "name": "Templates"
+                    }
+                ],
+                "items": [
+                    {
+                        "uuid": "774288480cd54315a0f32bf7b29319ce",
+                        "name": "Alarms Current Mask",
+                        "type": "DEPENDENT",
+                        "key": "bvmonitoring.sys.alarms",
+                        "delay": "0",
+                        "history": "90d",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.sys.alarms"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "bvmonitoring.sys.json"
+                        },
+                        "tags": [
+                            {
+                                "tag": "application",
+                                "value": "system"
+                            },
+                            {
+                                "tag": "Application",
+                                "value": "System information"
+                            },
+                            {
+                                "tag": "class",
+                                "value": "IOT"
+                            }
+                        ],
+                        "triggers": [
+                            {
+                                "uuid": "9e2efab4d0264c83943becc7b12d17f5",
+                                "expression": "avg(/IOT BVMonitoring v1.5 Environment Monitoring BV Grupa/bvmonitoring.sys.alarms,10m)=1",
+                                "name": "Alarm detected",
+                                "priority": "WARNING"
+                            },
+                            {
+                                "uuid": "7c4d6ebd5e774cb3aaa372f19e4e2e5b",
+                                "expression": "nodata(/IOT BVMonitoring v1.5 Environment Monitoring BV Grupa/bvmonitoring.sys.alarms,240m)=1",
+                                "name": "NoData Monotoring Alarm detected",
+                                "priority": "HIGH"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "ab52770ad2f849ff81a5cbc751f7d6b1",
+                        "name": "Alarms History Mask",
+                        "type": "DEPENDENT",
+                        "key": "bvmonitoring.sys.alarmshistory",
+                        "delay": "0",
+                        "history": "90d",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.sys.alarmshistory"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "bvmonitoring.sys.json"
+                        },
+                        "tags": [
+                            {
+                                "tag": "application",
+                                "value": "system"
+                            },
+                            {
+                                "tag": "Application",
+                                "value": "System information"
+                            },
+                            {
+                                "tag": "class",
+                                "value": "IOT"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "f788f352c1604ae5a172be24136333cf",
+                        "name": "Battery charging",
+                        "type": "DEPENDENT",
+                        "key": "bvmonitoring.sys.batterycharging",
+                        "delay": "0",
+                        "history": "90d",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.sys.batteryCharging"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "bvmonitoring.sys.json"
+                        },
+                        "tags": [
+                            {
+                                "tag": "application",
+                                "value": "system"
+                            },
+                            {
+                                "tag": "Application",
+                                "value": "System information"
+                            },
+                            {
+                                "tag": "class",
+                                "value": "IOT"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "739f294419dc40eebb81ff9399c34f48",
+                        "name": "Battery installed",
+                        "type": "DEPENDENT",
+                        "key": "bvmonitoring.sys.batteryinstalled",
+                        "delay": "0",
+                        "history": "90d",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.sys.batteryPresent"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "bvmonitoring.sys.json"
+                        },
+                        "tags": [
+                            {
+                                "tag": "application",
+                                "value": "system"
+                            },
+                            {
+                                "tag": "Application",
+                                "value": "System information"
+                            },
+                            {
+                                "tag": "class",
+                                "value": "IOT"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "76757c293f2743a0a6d209c33a41abc3",
+                        "name": "Battery percent",
+                        "type": "DEPENDENT",
+                        "key": "bvmonitoring.sys.batterypercent",
+                        "delay": "0",
+                        "history": "90d",
+                        "value_type": "FLOAT",
+                        "trends": "0",
+                        "description": "Battery charge percent.",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.sys.batteryPercent"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "bvmonitoring.sys.json"
+                        },
+                        "tags": [
+                            {
+                                "tag": "application",
+                                "value": "system"
+                            },
+                            {
+                                "tag": "Application",
+                                "value": "System information"
+                            },
+                            {
+                                "tag": "class",
+                                "value": "IOT"
+                            }
+                        ],
+                        "triggers": [
+                            {
+                                "uuid": "94ada38df3d64e9e8516f9259cb7531a",
+                                "expression": "last(/IOT BVMonitoring v1.5 Environment Monitoring BV Grupa/bvmonitoring.sys.batterypercent)<15",
+                                "name": "Battery discharged",
+                                "priority": "WARNING",
+                                "manual_close": "YES"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "5738bb3756d3497b84a455d5f5b0e9f7",
+                        "name": "Battery ADC reading",
+                        "type": "DEPENDENT",
+                        "key": "bvmonitoring.sys.batteryreading",
+                        "delay": "0",
+                        "history": "90d",
+                        "value_type": "FLOAT",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.sys.batteryReading"
+                                ]
+                            },
+                            {
+                                "type": "MULTIPLIER",
+                                "parameters": [
+                                    "0.001"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "bvmonitoring.sys.json"
+                        },
+                        "tags": [
+                            {
+                                "tag": "application",
+                                "value": "system"
+                            },
+                            {
+                                "tag": "Application",
+                                "value": "System information"
+                            },
+                            {
+                                "tag": "class",
+                                "value": "IOT"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "4ec72a764bf040669155e3081eb0fe2d",
+                        "name": "Battery trend",
+                        "type": "DEPENDENT",
+                        "key": "bvmonitoring.sys.batterytrend",
+                        "delay": "0",
+                        "history": "90d",
+                        "value_type": "FLOAT",
+                        "trends": "0",
+                        "description": "Battery charge percent.",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.sys.batteryTrend"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "bvmonitoring.sys.json"
+                        },
+                        "tags": [
+                            {
+                                "tag": "application",
+                                "value": "system"
+                            },
+                            {
+                                "tag": "Application",
+                                "value": "System information"
+                            },
+                            {
+                                "tag": "class",
+                                "value": "IOT"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "1cad8995bab643d8aec2acb0be28f73e",
+                        "name": "Battery voltage",
+                        "type": "DEPENDENT",
+                        "key": "bvmonitoring.sys.batteryvoltage",
+                        "delay": "0",
+                        "history": "90d",
+                        "value_type": "FLOAT",
+                        "trends": "0",
+                        "description": "Battery charge percent.",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.sys.batteryVoltage"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "bvmonitoring.sys.json"
+                        },
+                        "tags": [
+                            {
+                                "tag": "application",
+                                "value": "system"
+                            },
+                            {
+                                "tag": "Application",
+                                "value": "System information"
+                            },
+                            {
+                                "tag": "class",
+                                "value": "IOT"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "9d7d63b5d103413ea78ef4d77dc1792a",
+                        "name": "Copyright",
+                        "type": "DEPENDENT",
+                        "key": "bvmonitoring.sys.copyright",
+                        "delay": "0",
+                        "history": "90d",
+                        "value_type": "TEXT",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.sys.copyright"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "bvmonitoring.sys.json"
+                        },
+                        "tags": [
+                            {
+                                "tag": "application",
+                                "value": "system"
+                            },
+                            {
+                                "tag": "Application",
+                                "value": "System information"
+                            },
+                            {
+                                "tag": "class",
+                                "value": "IOT"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "a2d3f8d42cc043cb9fd79a75f913c4e9",
+                        "name": "Deviceinfo JSON from device",
+                        "type": "HTTP_AGENT",
+                        "key": "bvmonitoring.sys.deviceinfo",
+                        "delay": "1h",
+                        "history": "90d",
+                        "value_type": "TEXT",
+                        "trends": "0",
+                        "timeout": "3s",
+                        "url": "http://{HOST.IP}:{$PORT}/jsondeviceinfo",
+                        "tags": [
+                            {
+                                "tag": "application",
+                                "value": "system"
+                            },
+                            {
+                                "tag": "Application",
+                                "value": "System information"
+                            },
+                            {
+                                "tag": "class",
+                                "value": "IOT"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "05d60b4d722f48ad82b3394dd3d364bc",
+                        "name": "Errors Current Mask",
+                        "type": "DEPENDENT",
+                        "key": "bvmonitoring.sys.errors",
+                        "delay": "0",
+                        "history": "90d",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.sys.errors"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "bvmonitoring.sys.json"
+                        },
+                        "tags": [
+                            {
+                                "tag": "application",
+                                "value": "system"
+                            },
+                            {
+                                "tag": "Application",
+                                "value": "System information"
+                            },
+                            {
+                                "tag": "class",
+                                "value": "IOT"
+                            }
+                        ],
+                        "triggers": [
+                            {
+                                "uuid": "9098748bf0ee459198da726923bc689b",
+                                "expression": "change(/IOT BVMonitoring v1.5 Environment Monitoring BV Grupa/bvmonitoring.sys.errors)<>0",
+                                "name": "Fault code changed",
+                                "priority": "INFO"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "360b9c4d48b84b69940fd1e34dd0818c",
+                        "name": "Sensor Errors count per hour",
+                        "type": "DEPENDENT",
+                        "key": "bvmonitoring.sys.errorscount",
+                        "delay": "0",
+                        "history": "90d",
+                        "value_type": "FLOAT",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.sys.errorscount"
+                                ]
+                            },
+                            {
+                                "type": "CHANGE_PER_SECOND",
+                                "parameters": [
+                                    ""
+                                ]
+                            },
+                            {
+                                "type": "MULTIPLIER",
+                                "parameters": [
+                                    "3600"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "bvmonitoring.sys.json"
+                        },
+                        "tags": [
+                            {
+                                "tag": "application",
+                                "value": "system"
+                            },
+                            {
+                                "tag": "Application",
+                                "value": "System information"
+                            },
+                            {
+                                "tag": "class",
+                                "value": "IOT"
+                            }
+                        ],
+                        "triggers": [
+                            {
+                                "uuid": "79645fcc34d643ea8a4eb8246bed6cb6",
+                                "expression": "change(/IOT BVMonitoring v1.5 Environment Monitoring BV Grupa/bvmonitoring.sys.errorscount)>0",
+                                "name": "Fault detected",
+                                "priority": "AVERAGE"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "d4a42941689347e99406dd5ac93dd6fe",
+                        "name": "Error History Mask",
+                        "type": "DEPENDENT",
+                        "key": "bvmonitoring.sys.errorshistory",
+                        "delay": "0",
+                        "history": "90d",
+                        "description": "This number represents bitmask of historically occured errors and alerts. If zero than no alerts/errors occured. This number can be cleared from the device's menu. \nFor debugging purposes. The full list of what each bit mean can be found in documentation.",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.sys.errorshistory"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "bvmonitoring.sys.json"
+                        },
+                        "tags": [
+                            {
+                                "tag": "application",
+                                "value": "system"
+                            },
+                            {
+                                "tag": "Application",
+                                "value": "System information"
+                            },
+                            {
+                                "tag": "class",
+                                "value": "IOT"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "1184dc2286944540a3f2da29c775ebe6",
+                        "name": "Error  state since",
+                        "type": "DEPENDENT",
+                        "key": "bvmonitoring.sys.errorsince",
+                        "delay": "0",
+                        "history": "90d",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.sys.errorsince"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "bvmonitoring.sys.json"
+                        },
+                        "tags": [
+                            {
+                                "tag": "application",
+                                "value": "system"
+                            },
+                            {
+                                "tag": "Application",
+                                "value": "System information"
+                            },
+                            {
+                                "tag": "class",
+                                "value": "IOT"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "6b92b03c05d64e1f8b7eb339baf00c95",
+                        "name": "Free Memory kB",
+                        "type": "DEPENDENT",
+                        "key": "bvmonitoring.sys.freememorykb",
+                        "delay": "0",
+                        "history": "90d",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.DeviceInfo.['Free Memory kB']"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "bvmonitoring.sys.deviceinfo"
+                        },
+                        "tags": [
+                            {
+                                "tag": "application",
+                                "value": "system"
+                            },
+                            {
+                                "tag": "Application",
+                                "value": "System information"
+                            },
+                            {
+                                "tag": "class",
+                                "value": "IOT"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "f197410a0f9342fc839b26ea9f77a9b5",
+                        "name": "Free stack bytes",
+                        "type": "DEPENDENT",
+                        "key": "bvmonitoring.sys.freestackbytes",
+                        "delay": "0",
+                        "history": "90d",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.DeviceInfo.['Free stack bytes']"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "bvmonitoring.sys.deviceinfo"
+                        },
+                        "tags": [
+                            {
+                                "tag": "application",
+                                "value": "system"
+                            },
+                            {
+                                "tag": "Application",
+                                "value": "System information"
+                            },
+                            {
+                                "tag": "class",
+                                "value": "IOT"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "ad48beca9c0d4c379acd776c7f1d5c1b",
+                        "name": "JSON from device",
+                        "type": "HTTP_AGENT",
+                        "key": "bvmonitoring.sys.json",
+                        "history": "90d",
+                        "value_type": "TEXT",
+                        "trends": "0",
+                        "timeout": "3s",
+                        "url": "http://{HOST.IP}:{$PORT}/zabbix",
+                        "tags": [
+                            {
+                                "tag": "application",
+                                "value": "system"
+                            },
+                            {
+                                "tag": "Application",
+                                "value": "System information"
+                            },
+                            {
+                                "tag": "class",
+                                "value": "IOT"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "d004aa3a5ffc40219a6ecbf931b6ebc1",
+                        "name": "Last request s ago",
+                        "type": "DEPENDENT",
+                        "key": "bvmonitoring.sys.lastrequestago",
+                        "delay": "0",
+                        "history": "90d",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.sys.lastrequestago"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "bvmonitoring.sys.json"
+                        },
+                        "tags": [
+                            {
+                                "tag": "application",
+                                "value": "system"
+                            },
+                            {
+                                "tag": "Application",
+                                "value": "System information"
+                            },
+                            {
+                                "tag": "class",
+                                "value": "IOT"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "5765d07635994d51ab811d9c955eb672",
+                        "name": "Device ID / location",
+                        "type": "DEPENDENT",
+                        "key": "bvmonitoring.sys.location",
+                        "delay": "0",
+                        "history": "90d",
+                        "value_type": "TEXT",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.sys.apptitle"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "bvmonitoring.sys.json"
+                        },
+                        "tags": [
+                            {
+                                "tag": "application",
+                                "value": "system"
+                            },
+                            {
+                                "tag": "Application",
+                                "value": "System information"
+                            },
+                            {
+                                "tag": "class",
+                                "value": "IOT"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "08d71847513f4a29b9a249eb5ee2f8b1",
+                        "name": "Sensor reads count per hour",
+                        "type": "DEPENDENT",
+                        "key": "bvmonitoring.sys.readscount",
+                        "delay": "0",
+                        "history": "90d",
+                        "value_type": "FLOAT",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.sys.readscount"
+                                ]
+                            },
+                            {
+                                "type": "CHANGE_PER_SECOND",
+                                "parameters": [
+                                    ""
+                                ]
+                            },
+                            {
+                                "type": "MULTIPLIER",
+                                "parameters": [
+                                    "3600"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "bvmonitoring.sys.json"
+                        },
+                        "tags": [
+                            {
+                                "tag": "application",
+                                "value": "system"
+                            },
+                            {
+                                "tag": "Application",
+                                "value": "System information"
+                            },
+                            {
+                                "tag": "class",
+                                "value": "IOT"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "443b5e48935b4cb7add68d52937ccd18",
+                        "name": "Reboot Reason",
+                        "type": "DEPENDENT",
+                        "key": "bvmonitoring.sys.rebootreason",
+                        "delay": "0",
+                        "history": "90d",
+                        "valuemap": {
+                            "name": "Reboot Reason"
+                        },
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.sys.rebootreason"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "bvmonitoring.sys.json"
+                        },
+                        "tags": [
+                            {
+                                "tag": "application",
+                                "value": "system"
+                            },
+                            {
+                                "tag": "Application",
+                                "value": "System information"
+                            },
+                            {
+                                "tag": "class",
+                                "value": "IOT"
+                            }
+                        ],
+                        "triggers": [
+                            {
+                                "uuid": "99adb53f02574430b3bedc589fd237d2",
+                                "expression": "change(/IOT BVMonitoring v1.5 Environment Monitoring BV Grupa/bvmonitoring.sys.rebootreason)<>0",
+                                "name": "Reboot reason changed",
+                                "priority": "INFO"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "383a15a67fa944eb82fcff9e53ec906d",
+                        "name": "Reboots count",
+                        "type": "DEPENDENT",
+                        "key": "bvmonitoring.sys.rebootscount",
+                        "delay": "0",
+                        "history": "90d",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.sys.rebootscount"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "bvmonitoring.sys.json"
+                        },
+                        "tags": [
+                            {
+                                "tag": "application",
+                                "value": "system"
+                            },
+                            {
+                                "tag": "Application",
+                                "value": "System information"
+                            },
+                            {
+                                "tag": "class",
+                                "value": "IOT"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "6335c30c53df4b6eb3d500e58d4e6a90",
+                        "name": "Sensors with error",
+                        "type": "DEPENDENT",
+                        "key": "bvmonitoring.sys.sensorswitherror",
+                        "delay": "0",
+                        "history": "90d",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.sys.sensorswitherror"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "bvmonitoring.sys.json"
+                        },
+                        "tags": [
+                            {
+                                "tag": "application",
+                                "value": "system"
+                            },
+                            {
+                                "tag": "Application",
+                                "value": "System information"
+                            },
+                            {
+                                "tag": "class",
+                                "value": "IOT"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "11bfb4335da24427b7f559efdedecdbd",
+                        "name": "System Uptime",
+                        "type": "DEPENDENT",
+                        "key": "bvmonitoring.sys.uptime",
+                        "delay": "0",
+                        "history": "90d",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.sys.uptime"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "bvmonitoring.sys.json"
+                        },
+                        "tags": [
+                            {
+                                "tag": "application",
+                                "value": "system"
+                            },
+                            {
+                                "tag": "Application",
+                                "value": "System information"
+                            },
+                            {
+                                "tag": "class",
+                                "value": "IOT"
+                            }
+                        ],
+                        "triggers": [
+                            {
+                                "uuid": "d15c2408eaad440db3f65f0333b14953",
+                                "expression": "change(/IOT BVMonitoring v1.5 Environment Monitoring BV Grupa/bvmonitoring.sys.uptime)<0",
+                                "name": "Reboot detected",
+                                "priority": "WARNING",
+                                "manual_close": "YES"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "86991e973d5446c1bdc03ccaa4261ec1",
+                        "name": "System Board Version",
+                        "type": "DEPENDENT",
+                        "key": "bvmonitoring.sys.ver",
+                        "delay": "0",
+                        "history": "90d",
+                        "value_type": "TEXT",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.sys.ver"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "bvmonitoring.sys.json"
+                        },
+                        "tags": [
+                            {
+                                "tag": "application",
+                                "value": "system"
+                            },
+                            {
+                                "tag": "Application",
+                                "value": "System information"
+                            },
+                            {
+                                "tag": "class",
+                                "value": "IOT"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "bcc223b2de4044a388deb251e674e239",
+                        "name": "WiFi RSSI",
+                        "type": "DEPENDENT",
+                        "key": "bvmonitoring.sys.wifirssi",
+                        "delay": "0",
+                        "history": "90d",
+                        "value_type": "FLOAT",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.DeviceInfo.['WiFi RSSI']"
+                                ]
+                            },
+                            {
+                                "type": "REGEX",
+                                "parameters": [
+                                    "(-?\\d+)dBm",
+                                    "\\1"
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "bvmonitoring.sys.deviceinfo"
+                        },
+                        "tags": [
+                            {
+                                "tag": "application",
+                                "value": "system"
+                            },
+                            {
+                                "tag": "Application",
+                                "value": "System information"
+                            },
+                            {
+                                "tag": "class",
+                                "value": "IOT"
+                            }
+                        ]
+                    }
+                ],
+                "discovery_rules": [
+                    {
+                        "uuid": "5827855cf27a4f49829a6e1500bd0a62",
+                        "name": "Discover analog",
+                        "type": "DEPENDENT",
+                        "key": "bvmonitoring.discover.analog",
+                        "delay": "0",
+                        "enabled_lifetime_type": "DISABLE_NEVER",
+                        "item_prototypes": [
+                            {
+                                "uuid": "46829e733f3647adbbc7c68557bea920",
+                                "name": "Analog Input - {#NAME}",
+                                "type": "DEPENDENT",
+                                "key": "bvmonitoring.analog.input.[{#NAME}]",
+                                "delay": "0",
+                                "history": "90d",
+                                "value_type": "FLOAT",
+                                "preprocessing": [
+                                    {
+                                        "type": "JSONPATH",
+                                        "parameters": [
+                                            "$.data.analog.{#NAME}"
+                                        ]
+                                    }
+                                ],
+                                "master_item": {
+                                    "key": "bvmonitoring.sys.json"
+                                },
+                                "tags": [
+                                    {
+                                        "tag": "Application",
+                                        "value": "Analog inputs"
+                                    }
+                                ]
+                            }
+                        ],
+                        "graph_prototypes": [
+                            {
+                                "uuid": "e012fe425a0c4c338afa8d7d02bbfa09",
+                                "name": "Analog values",
+                                "graph_items": [
+                                    {
+                                        "sortorder": "1",
+                                        "color": "1A7C11",
+                                        "item": {
+                                            "host": "IOT BVMonitoring v1.5 Environment Monitoring BV Grupa",
+                                            "key": "bvmonitoring.analog.input.[{#NAME}]"
+                                        }
+                                    }
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "bvmonitoring.sys.json"
+                        },
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.config.analogs"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "0df6a86c8394423c80d9834a4b00db94",
+                        "name": "Discover digital",
+                        "type": "DEPENDENT",
+                        "key": "bvmonitoring.discover.digital",
+                        "delay": "0",
+                        "enabled_lifetime_type": "DISABLE_NEVER",
+                        "item_prototypes": [
+                            {
+                                "uuid": "3e7cedb15e51451caf2512730138e269",
+                                "name": "Digital Input - {#NAME}",
+                                "type": "DEPENDENT",
+                                "key": "bvmonitoring.digital.input.[{#NAME}]",
+                                "delay": "0",
+                                "history": "90d",
+                                "preprocessing": [
+                                    {
+                                        "type": "JSONPATH",
+                                        "parameters": [
+                                            "$.data.digital.{#NAME}"
+                                        ]
+                                    }
+                                ],
+                                "master_item": {
+                                    "key": "bvmonitoring.sys.json"
+                                },
+                                "tags": [
+                                    {
+                                        "tag": "Application",
+                                        "value": "Digital inputs"
+                                    }
+                                ],
+                                "trigger_prototypes": [
+                                    {
+                                        "uuid": "154755bb88a64f5e85ba4a5e61d33b10",
+                                        "expression": "last(/IOT BVMonitoring v1.5 Environment Monitoring BV Grupa/bvmonitoring.digital.input.[{#NAME}])=1",
+                                        "name": "Digital Input - [{#NAME}] alarm raised",
+                                        "url": "{$ADDRESS}",
+                                        "status": "DISABLED",
+                                        "priority": "INFO"
+                                    }
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "bvmonitoring.sys.json"
+                        },
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.config.digitals"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "774ffb9b803a4c13a31e40da585ed8f3",
+                        "name": "Discover humidity sensors",
+                        "type": "DEPENDENT",
+                        "key": "bvmonitoring.discover.humiditysensors",
+                        "delay": "0",
+                        "enabled_lifetime_type": "DISABLE_NEVER",
+                        "item_prototypes": [
+                            {
+                                "uuid": "175b4eb5094a41bbba1fcb9dff8943cb",
+                                "name": "Humidity sensor - {#NAME}",
+                                "type": "DEPENDENT",
+                                "key": "bvmonitoring.humiditysensor.[{#NAME}]",
+                                "delay": "0",
+                                "history": "90d",
+                                "value_type": "FLOAT",
+                                "preprocessing": [
+                                    {
+                                        "type": "JSONPATH",
+                                        "parameters": [
+                                            "$.data.humidity.{#NAME}"
+                                        ]
+                                    }
+                                ],
+                                "master_item": {
+                                    "key": "bvmonitoring.sys.json"
+                                },
+                                "tags": [
+                                    {
+                                        "tag": "Application",
+                                        "value": "Humidity sensors"
+                                    }
+                                ]
+                            }
+                        ],
+                        "graph_prototypes": [
+                            {
+                                "uuid": "b144083041374ffdaf42be9fea8aca92",
+                                "name": "Humidity DHT {#NAME}",
+                                "width": "300",
+                                "percent_left": "50",
+                                "graph_items": [
+                                    {
+                                        "color": "1A7C11",
+                                        "item": {
+                                            "host": "IOT BVMonitoring v1.5 Environment Monitoring BV Grupa",
+                                            "key": "bvmonitoring.humiditysensor.[{#NAME}]"
+                                        }
+                                    }
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "bvmonitoring.sys.json"
+                        },
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.config.humiditys"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "0e24312d36944bffb2e776eb9f60a380",
+                        "name": "Discover output",
+                        "type": "DEPENDENT",
+                        "key": "bvmonitoring.discover.output",
+                        "delay": "0",
+                        "enabled_lifetime_type": "DISABLE_NEVER",
+                        "item_prototypes": [
+                            {
+                                "uuid": "a933ad8adf114d448009d84588db8171",
+                                "name": "Digital Output - {#NAME}",
+                                "type": "DEPENDENT",
+                                "key": "bvmonitoring.digital.output.[{#NAME}]",
+                                "delay": "0",
+                                "history": "90d",
+                                "preprocessing": [
+                                    {
+                                        "type": "JSONPATH",
+                                        "parameters": [
+                                            "$.data.output.{#NAME}"
+                                        ]
+                                    }
+                                ],
+                                "master_item": {
+                                    "key": "bvmonitoring.sys.json"
+                                },
+                                "tags": [
+                                    {
+                                        "tag": "Application",
+                                        "value": "Outputs"
+                                    }
+                                ],
+                                "trigger_prototypes": [
+                                    {
+                                        "uuid": "bb22644b1f7744f68a6e90e0ae904759",
+                                        "expression": "last(/IOT BVMonitoring v1.5 Environment Monitoring BV Grupa/bvmonitoring.digital.output.[{#NAME}])=1",
+                                        "name": "Digital Input - [{#NAME}] signal high",
+                                        "url": "{$ADDRESS}",
+                                        "priority": "INFO"
+                                    }
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "bvmonitoring.sys.json"
+                        },
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.config.outputs"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "447be567109d49d79278829f5e9377cd",
+                        "name": "Discover rssis",
+                        "type": "DEPENDENT",
+                        "key": "bvmonitoring.discover.rssi",
+                        "delay": "0",
+                        "enabled_lifetime_type": "DISABLE_NEVER",
+                        "item_prototypes": [
+                            {
+                                "uuid": "5887bf32bfd34460bf7e8d4b2c1cf929",
+                                "name": "RSSI {#NAME}",
+                                "type": "DEPENDENT",
+                                "key": "bvmonitoring.rssi.[{#NAME}]",
+                                "delay": "0",
+                                "history": "60d",
+                                "value_type": "FLOAT",
+                                "units": "dBm",
+                                "preprocessing": [
+                                    {
+                                        "type": "JSONPATH",
+                                        "parameters": [
+                                            "$.data.rssi.{#NAME}"
+                                        ]
+                                    }
+                                ],
+                                "master_item": {
+                                    "key": "bvmonitoring.sys.json"
+                                }
+                            }
+                        ],
+                        "master_item": {
+                            "key": "bvmonitoring.sys.json"
+                        },
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.config.rssis"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "74b37be44b1c4ab3a9e5b0f157e5c805",
+                        "name": "Discover thermometers",
+                        "type": "DEPENDENT",
+                        "key": "bvmonitoring.discover.thermometers",
+                        "delay": "0",
+                        "enabled_lifetime_type": "DISABLE_NEVER",
+                        "item_prototypes": [
+                            {
+                                "uuid": "ed1fe9853d524b258c0fc12378faee5e",
+                                "name": "Thermometer - {#NAME}",
+                                "type": "DEPENDENT",
+                                "key": "bvmonitoring.thermometer.[{#NAME}]",
+                                "delay": "0",
+                                "history": "90d",
+                                "value_type": "FLOAT",
+                                "units": "\u00b0C",
+                                "preprocessing": [
+                                    {
+                                        "type": "JSONPATH",
+                                        "parameters": [
+                                            "$.data.temp.{#NAME}"
+                                        ]
+                                    },
+                                    {
+                                        "type": "JAVASCRIPT",
+                                        "parameters": [
+                                            "var result = value.replace('-127','').replace('85','');\nreturn result;"
+                                        ]
+                                    },
+                                    {
+                                        "type": "JAVASCRIPT",
+                                        "parameters": [
+                                            "if (value==0){\nvar result = value.replace('0','');\nreturn result;\n}\nelse\nreturn value;"
+                                        ]
+                                    }
+                                ],
+                                "master_item": {
+                                    "key": "bvmonitoring.sys.json"
+                                },
+                                "tags": [
+                                    {
+                                        "tag": "Application",
+                                        "value": "Thermometers"
+                                    }
+                                ]
+                            }
+                        ],
+                        "graph_prototypes": [
+                            {
+                                "uuid": "911490a8ebb54e9b9f1f7b8b0c03be9e",
+                                "name": "Temperature {#NAME}",
+                                "width": "300",
+                                "graph_items": [
+                                    {
+                                        "drawtype": "BOLD_LINE",
+                                        "color": "2E7D32",
+                                        "item": {
+                                            "host": "IOT BVMonitoring v1.5 Environment Monitoring BV Grupa",
+                                            "key": "bvmonitoring.thermometer.[{#NAME}]"
+                                        }
+                                    }
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "bvmonitoring.sys.json"
+                        },
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.config.temps"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "b6478689c2d24ad28bdc1ef0bd17bb27",
+                        "name": "Discover times",
+                        "type": "DEPENDENT",
+                        "key": "bvmonitoring.discover.time",
+                        "delay": "0",
+                        "enabled_lifetime_type": "DISABLE_NEVER",
+                        "item_prototypes": [
+                            {
+                                "uuid": "16768b738f8e4469a74435f82ff8eff8",
+                                "name": "Timer {#NAME}",
+                                "type": "DEPENDENT",
+                                "key": "bvmonitoring.timer.[{#NAME}]",
+                                "delay": "0",
+                                "history": "90d",
+                                "units": "s",
+                                "preprocessing": [
+                                    {
+                                        "type": "JSONPATH",
+                                        "parameters": [
+                                            "$.data.time.{#NAME}"
+                                        ]
+                                    }
+                                ],
+                                "master_item": {
+                                    "key": "bvmonitoring.sys.json"
+                                }
+                            }
+                        ],
+                        "master_item": {
+                            "key": "bvmonitoring.sys.json"
+                        },
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.config.times"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "201378623266434ab294e0943470ad16",
+                        "name": "Discover voltages",
+                        "type": "DEPENDENT",
+                        "key": "bvmonitoring.discover.voltage",
+                        "delay": "0",
+                        "enabled_lifetime_type": "DISABLE_NEVER",
+                        "item_prototypes": [
+                            {
+                                "uuid": "c7314cde0dc64214bdd021f97a3451b1",
+                                "name": "Voltage {#NAME} age",
+                                "type": "DEPENDENT",
+                                "key": "bvmonitoring.voltage.age.[{#NAME}]",
+                                "delay": "0",
+                                "history": "90d",
+                                "units": "s",
+                                "preprocessing": [
+                                    {
+                                        "type": "JSONPATH",
+                                        "parameters": [
+                                            "$.data.voltage.{#NAME}.age"
+                                        ]
+                                    }
+                                ],
+                                "master_item": {
+                                    "key": "bvmonitoring.sys.json"
+                                }
+                            },
+                            {
+                                "uuid": "fe858afc4f6147e7b1fee2baa626554b",
+                                "name": "Voltage {#NAME}",
+                                "type": "DEPENDENT",
+                                "key": "bvmonitoring.voltage.[{#NAME}]",
+                                "delay": "0",
+                                "history": "90d",
+                                "value_type": "FLOAT",
+                                "units": "V",
+                                "preprocessing": [
+                                    {
+                                        "type": "JSONPATH",
+                                        "parameters": [
+                                            "$.data.voltage.{#NAME}"
+                                        ]
+                                    },
+                                    {
+                                        "type": "MULTIPLIER",
+                                        "parameters": [
+                                            "0.001"
+                                        ]
+                                    }
+                                ],
+                                "master_item": {
+                                    "key": "bvmonitoring.sys.json"
+                                }
+                            },
+                            {
+                                "uuid": "6346b18f45374982944e66545307b83c",
+                                "name": "Voltage mV {#NAME}",
+                                "type": "DEPENDENT",
+                                "key": "bvmonitoring.voltagemv.[{#NAME}]",
+                                "delay": "0",
+                                "history": "90d",
+                                "units": "mV",
+                                "preprocessing": [
+                                    {
+                                        "type": "JSONPATH",
+                                        "parameters": [
+                                            "$.data.voltage.{#NAME}"
+                                        ]
+                                    }
+                                ],
+                                "master_item": {
+                                    "key": "bvmonitoring.sys.json"
+                                }
+                            }
+                        ],
+                        "graph_prototypes": [
+                            {
+                                "uuid": "495f849bf522416d8dde4f92e7a4e60e",
+                                "name": "Voltage {#NAME}",
+                                "graph_items": [
+                                    {
+                                        "sortorder": "1",
+                                        "color": "1A7C11",
+                                        "item": {
+                                            "host": "IOT BVMonitoring v1.5 Environment Monitoring BV Grupa",
+                                            "key": "bvmonitoring.voltagemv.[{#NAME}]"
+                                        }
+                                    }
+                                ]
+                            }
+                        ],
+                        "master_item": {
+                            "key": "bvmonitoring.sys.json"
+                        },
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.config.voltages"
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "tags": [
+                    {
+                        "tag": "class",
+                        "value": "IOT"
+                    },
+                    {
+                        "tag": "IOT"
+                    },
+                    {
+                        "tag": "target",
+                        "value": "BVMonitoring"
+                    },
+                    {
+                        "tag": "target",
+                        "value": "environment"
+                    }
+                ],
+                "macros": [
+                    {
+                        "macro": "{$ADDRESS}",
+                        "value": "http://{HOST.IP1}/json"
+                    },
+                    {
+                        "macro": "{$PORT}",
+                        "value": "80"
+                    },
+                    {
+                        "macro": "{$SNMP_COMMUNITY}"
+                    }
+                ],
+                "dashboards": [
+                    {
+                        "uuid": "f22e7f42539b4e83b7e9db53fddbdd91",
+                        "name": "Environment Monitoring",
+                        "pages": [
+                            {
+                                "widgets": [
+                                    {
+                                        "type": "graph",
+                                        "width": "36",
+                                        "height": "5",
+                                        "fields": [
+                                            {
+                                                "type": "GRAPH",
+                                                "name": "graphid",
+                                                "value": {
+                                                    "host": "IOT BVMonitoring v1.5 Environment Monitoring BV Grupa",
+                                                    "name": "Errors and sensors with error"
+                                                }
+                                            },
+                                            {
+                                                "type": "STRING",
+                                                "name": "reference",
+                                                "value": "AABED"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "graph",
+                                        "y": "5",
+                                        "width": "36",
+                                        "height": "7",
+                                        "fields": [
+                                            {
+                                                "type": "GRAPH",
+                                                "name": "graphid",
+                                                "value": {
+                                                    "host": "IOT BVMonitoring v1.5 Environment Monitoring BV Grupa",
+                                                    "name": "Reads count and problems count"
+                                                }
+                                            },
+                                            {
+                                                "type": "STRING",
+                                                "name": "reference",
+                                                "value": "AABEE"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "graphprototype",
+                                        "y": "12",
+                                        "width": "72",
+                                        "height": "6",
+                                        "fields": [
+                                            {
+                                                "type": "INTEGER",
+                                                "name": "columns",
+                                                "value": "4"
+                                            },
+                                            {
+                                                "type": "GRAPH_PROTOTYPE",
+                                                "name": "graphid",
+                                                "value": {
+                                                    "host": "IOT BVMonitoring v1.5 Environment Monitoring BV Grupa",
+                                                    "name": "Humidity DHT {#NAME}"
+                                                }
+                                            },
+                                            {
+                                                "type": "STRING",
+                                                "name": "reference",
+                                                "value": "AABEG"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "graphprototype",
+                                        "y": "18",
+                                        "width": "72",
+                                        "height": "6",
+                                        "fields": [
+                                            {
+                                                "type": "INTEGER",
+                                                "name": "columns",
+                                                "value": "4"
+                                            },
+                                            {
+                                                "type": "ITEM_PROTOTYPE",
+                                                "name": "itemid",
+                                                "value": {
+                                                    "host": "IOT BVMonitoring v1.5 Environment Monitoring BV Grupa",
+                                                    "key": "bvmonitoring.digital.input.[{#NAME}]"
+                                                }
+                                            },
+                                            {
+                                                "type": "STRING",
+                                                "name": "reference",
+                                                "value": "AABEH"
+                                            },
+                                            {
+                                                "type": "INTEGER",
+                                                "name": "source_type",
+                                                "value": "3"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "graphprototype",
+                                        "y": "24",
+                                        "width": "72",
+                                        "height": "6",
+                                        "fields": [
+                                            {
+                                                "type": "INTEGER",
+                                                "name": "columns",
+                                                "value": "4"
+                                            },
+                                            {
+                                                "type": "ITEM_PROTOTYPE",
+                                                "name": "itemid",
+                                                "value": {
+                                                    "host": "IOT BVMonitoring v1.5 Environment Monitoring BV Grupa",
+                                                    "key": "bvmonitoring.analog.input.[{#NAME}]"
+                                                }
+                                            },
+                                            {
+                                                "type": "STRING",
+                                                "name": "reference",
+                                                "value": "AABEI"
+                                            },
+                                            {
+                                                "type": "INTEGER",
+                                                "name": "source_type",
+                                                "value": "3"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "graphprototype",
+                                        "y": "30",
+                                        "width": "72",
+                                        "height": "5",
+                                        "fields": [
+                                            {
+                                                "type": "INTEGER",
+                                                "name": "columns",
+                                                "value": "4"
+                                            },
+                                            {
+                                                "type": "GRAPH_PROTOTYPE",
+                                                "name": "graphid",
+                                                "value": {
+                                                    "host": "IOT BVMonitoring v1.5 Environment Monitoring BV Grupa",
+                                                    "name": "Temperature {#NAME}"
+                                                }
+                                            },
+                                            {
+                                                "type": "STRING",
+                                                "name": "reference",
+                                                "value": "AABEL"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "graph",
+                                        "x": "36",
+                                        "width": "36",
+                                        "height": "5",
+                                        "fields": [
+                                            {
+                                                "type": "GRAPH",
+                                                "name": "graphid",
+                                                "value": {
+                                                    "host": "IOT BVMonitoring v1.5 Environment Monitoring BV Grupa",
+                                                    "name": "Reboots"
+                                                }
+                                            },
+                                            {
+                                                "type": "STRING",
+                                                "name": "reference",
+                                                "value": "AABEK"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "graph",
+                                        "x": "36",
+                                        "y": "5",
+                                        "width": "36",
+                                        "height": "7",
+                                        "fields": [
+                                            {
+                                                "type": "GRAPH",
+                                                "name": "graphid",
+                                                "value": {
+                                                    "host": "IOT BVMonitoring v1.5 Environment Monitoring BV Grupa",
+                                                    "name": "Uptime and error state time"
+                                                }
+                                            },
+                                            {
+                                                "type": "STRING",
+                                                "name": "reference",
+                                                "value": "AABEF"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "valuemaps": [
+                    {
+                        "uuid": "1ec3540145ea4aae916b312992dac834",
+                        "name": "Reboot Reason",
+                        "mappings": [
+                            {
+                                "value": "1",
+                                "newvalue": "Button press"
+                            },
+                            {
+                                "value": "2",
+                                "newvalue": "HTTP request"
+                            },
+                            {
+                                "value": "3",
+                                "newvalue": "HTTP Watchdog"
+                            },
+                            {
+                                "value": "4",
+                                "newvalue": "Lan Watchdog"
+                            },
+                            {
+                                "value": "5",
+                                "newvalue": "WiFi Watchdog"
+                            },
+                            {
+                                "value": "6",
+                                "newvalue": "Other Watchdog"
+                            },
+                            {
+                                "value": "7",
+                                "newvalue": "Factory reset"
+                            },
+                            {
+                                "value": "8",
+                                "newvalue": "Internal Error"
+                            },
+                            {
+                                "value": "9",
+                                "newvalue": "Other reason"
+                            },
+                            {
+                                "value": "255",
+                                "newvalue": "Power loss or reset"
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "graphs": [
+            {
+                "uuid": "933546d7dc1d4d73963bbe58ef86b181",
+                "name": "Battery state",
+                "graph_items": [
+                    {
+                        "color": "388E3C",
+                        "yaxisside": "RIGHT",
+                        "calc_fnc": "ALL",
+                        "item": {
+                            "host": "IOT BVMonitoring v1.5 Environment Monitoring BV Grupa",
+                            "key": "bvmonitoring.sys.batteryvoltage"
+                        }
+                    },
+                    {
+                        "sortorder": "1",
+                        "color": "CC6600",
+                        "calc_fnc": "ALL",
+                        "item": {
+                            "host": "IOT BVMonitoring v1.5 Environment Monitoring BV Grupa",
+                            "key": "bvmonitoring.sys.batterypercent"
+                        }
+                    }
+                ]
+            },
+            {
+                "uuid": "9cd33de487534706bc9fa8834d8d398f",
+                "name": "Errors and sensors with error",
+                "width": "300",
+                "graph_items": [
+                    {
+                        "sortorder": "1",
+                        "drawtype": "BOLD_LINE",
+                        "color": "F63100",
+                        "item": {
+                            "host": "IOT BVMonitoring v1.5 Environment Monitoring BV Grupa",
+                            "key": "bvmonitoring.sys.sensorswitherror"
+                        }
+                    },
+                    {
+                        "sortorder": "2",
+                        "color": "6D4C41",
+                        "yaxisside": "RIGHT",
+                        "item": {
+                            "host": "IOT BVMonitoring v1.5 Environment Monitoring BV Grupa",
+                            "key": "bvmonitoring.sys.errorscount"
+                        }
+                    }
+                ]
+            },
+            {
+                "uuid": "c388fa33061e43f1af8c66b55f09f05f",
+                "name": "Memory information",
+                "width": "500",
+                "graph_items": [
+                    {
+                        "sortorder": "1",
+                        "color": "1A7C11",
+                        "item": {
+                            "host": "IOT BVMonitoring v1.5 Environment Monitoring BV Grupa",
+                            "key": "bvmonitoring.sys.freememorykb"
+                        }
+                    },
+                    {
+                        "sortorder": "2",
+                        "color": "2774A4",
+                        "yaxisside": "RIGHT",
+                        "item": {
+                            "host": "IOT BVMonitoring v1.5 Environment Monitoring BV Grupa",
+                            "key": "bvmonitoring.sys.freestackbytes"
+                        }
+                    }
+                ]
+            },
+            {
+                "uuid": "23b7e064edcb4dc48675589dade1f8e9",
+                "name": "Reads count and problems count",
+                "width": "300",
+                "graph_items": [
+                    {
+                        "sortorder": "1",
+                        "color": "FF8000",
+                        "yaxisside": "RIGHT",
+                        "item": {
+                            "host": "IOT BVMonitoring v1.5 Environment Monitoring BV Grupa",
+                            "key": "bvmonitoring.sys.errorscount"
+                        }
+                    },
+                    {
+                        "sortorder": "2",
+                        "color": "558B2F",
+                        "item": {
+                            "host": "IOT BVMonitoring v1.5 Environment Monitoring BV Grupa",
+                            "key": "bvmonitoring.sys.readscount"
+                        }
+                    }
+                ]
+            },
+            {
+                "uuid": "9b84a1160d96411090ae5ac28ea6ea22",
+                "name": "Reboots",
+                "graph_items": [
+                    {
+                        "sortorder": "1",
+                        "color": "1A7C11",
+                        "item": {
+                            "host": "IOT BVMonitoring v1.5 Environment Monitoring BV Grupa",
+                            "key": "bvmonitoring.sys.rebootscount"
+                        }
+                    }
+                ]
+            },
+            {
+                "uuid": "f0941af28920477fa5b863b62517aef8",
+                "name": "Uptime and error state time",
+                "graph_items": [
+                    {
+                        "sortorder": "1",
+                        "color": "BF00FF",
+                        "yaxisside": "RIGHT",
+                        "item": {
+                            "host": "IOT BVMonitoring v1.5 Environment Monitoring BV Grupa",
+                            "key": "bvmonitoring.sys.errorsince"
+                        }
+                    },
+                    {
+                        "sortorder": "2",
+                        "color": "4000FF",
+                        "item": {
+                            "host": "IOT BVMonitoring v1.5 Environment Monitoring BV Grupa",
+                            "key": "bvmonitoring.sys.uptime"
+                        }
+                    }
+                ]
+            },
+            {
+                "uuid": "81032d166c1645b483933ccd10ab4fff",
+                "name": "WiFi RSSI",
+                "width": "500",
+                "graph_items": [
+                    {
+                        "sortorder": "1",
+                        "color": "1A7C11",
+                        "item": {
+                            "host": "IOT BVMonitoring v1.5 Environment Monitoring BV Grupa",
+                            "key": "bvmonitoring.sys.wifirssi"
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+}

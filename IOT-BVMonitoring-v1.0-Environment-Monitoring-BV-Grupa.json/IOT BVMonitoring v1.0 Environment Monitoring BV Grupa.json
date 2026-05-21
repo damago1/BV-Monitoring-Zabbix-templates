@@ -1,0 +1,1047 @@
+{
+    "zabbix_export": {
+        "version": "7.0",
+        "template_groups": [
+            {
+                "uuid": "c9392c2dc7fc41ea9ae6ab967d61c55d",
+                "name": "BV Grupa"
+            },
+            {
+                "uuid": "7afc19dc5d7e4a7cba7e577cf7e0db88",
+                "name": "IOT devices"
+            },
+            {
+                "uuid": "7df96b18c230490a9a0a9e2307226338",
+                "name": "Templates"
+            }
+        ],
+        "templates": [
+            {
+                "uuid": "19d964462d6b4b7dbd8d9c75eae9c36d",
+                "template": "IOT BVMonitoring v1.0 Environment Monitoring BV Grupa",
+                "name": "IOT BVMonitoring v1.0 Environment Monitoring BV Grupa",
+                "description": "Template for BVGrupa monitoring boards\nVersion 1.0.1",
+                "groups": [
+                    {
+                        "name": "BV Grupa"
+                    },
+                    {
+                        "name": "IOT devices"
+                    },
+                    {
+                        "name": "Templates"
+                    }
+                ],
+                "items": [
+                    {
+                        "uuid": "542a162d77614aa3ad27ac5c55abe0a9",
+                        "name": "Alarms Count",
+                        "type": "HTTP_AGENT",
+                        "key": "bvmonitoring.sys.alarms",
+                        "delay": "5m",
+                        "history": "90d",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.sys.alarms"
+                                ]
+                            }
+                        ],
+                        "timeout": "3s",
+                        "url": "{$ADDRESS}",
+                        "tags": [
+                            {
+                                "tag": "application",
+                                "value": "system"
+                            },
+                            {
+                                "tag": "Application",
+                                "value": "System information"
+                            },
+                            {
+                                "tag": "class",
+                                "value": "IOT"
+                            }
+                        ],
+                        "triggers": [
+                            {
+                                "uuid": "3f452cc2c0e5454ba9e992b5c328f116",
+                                "expression": "avg(/IOT BVMonitoring v1.0 Environment Monitoring BV Grupa/bvmonitoring.sys.alarms,10m)=1",
+                                "name": "Alarm detected",
+                                "priority": "WARNING"
+                            },
+                            {
+                                "uuid": "9ececb09be454b138e715a68899d12ec",
+                                "expression": "nodata(/IOT BVMonitoring v1.0 Environment Monitoring BV Grupa/bvmonitoring.sys.alarms,240m)=1",
+                                "name": "NoData Monotoring Alarm detected",
+                                "priority": "HIGH"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "2e594f682ce441b1be355d15e2b9e027",
+                        "name": "Copyright",
+                        "type": "HTTP_AGENT",
+                        "key": "bvmonitoring.sys.copyright",
+                        "delay": "1d",
+                        "history": "90d",
+                        "value_type": "TEXT",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.sys.copyright"
+                                ]
+                            }
+                        ],
+                        "timeout": "3s",
+                        "url": "{$ADDRESS}",
+                        "tags": [
+                            {
+                                "tag": "application",
+                                "value": "system"
+                            },
+                            {
+                                "tag": "Application",
+                                "value": "System information"
+                            },
+                            {
+                                "tag": "class",
+                                "value": "IOT"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "3a535196d96d4e3691c003a304f56b6a",
+                        "name": "Current Faults Count",
+                        "type": "HTTP_AGENT",
+                        "key": "bvmonitoring.sys.currentfaults",
+                        "delay": "5m",
+                        "history": "90d",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.sys.currentfaults"
+                                ]
+                            }
+                        ],
+                        "timeout": "3s",
+                        "url": "{$ADDRESS}",
+                        "tags": [
+                            {
+                                "tag": "application",
+                                "value": "system"
+                            },
+                            {
+                                "tag": "Application",
+                                "value": "System information"
+                            },
+                            {
+                                "tag": "class",
+                                "value": "IOT"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "eb92711e10714ade8b84b32a65442e33",
+                        "name": "Digital Expanders number of resets",
+                        "type": "HTTP_AGENT",
+                        "key": "bvmonitoring.sys.expanderresets",
+                        "delay": "5m",
+                        "history": "90d",
+                        "description": "Available since version 1.0.6 of the board",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.sys.expanderresets"
+                                ]
+                            }
+                        ],
+                        "timeout": "3s",
+                        "url": "{$ADDRESS}",
+                        "tags": [
+                            {
+                                "tag": "application",
+                                "value": "system"
+                            },
+                            {
+                                "tag": "Application",
+                                "value": "System information"
+                            },
+                            {
+                                "tag": "class",
+                                "value": "IOT"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "56bd032b2bc94f3e91fc6e52f9235ba5",
+                        "name": "Fault History Mask",
+                        "type": "HTTP_AGENT",
+                        "key": "bvmonitoring.sys.faulthistory",
+                        "delay": "5m",
+                        "history": "90d",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.sys.faulthistory"
+                                ]
+                            }
+                        ],
+                        "timeout": "3s",
+                        "url": "{$ADDRESS}",
+                        "tags": [
+                            {
+                                "tag": "application",
+                                "value": "system"
+                            },
+                            {
+                                "tag": "Application",
+                                "value": "System information"
+                            },
+                            {
+                                "tag": "class",
+                                "value": "IOT"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "64d8dfb4b27346668f41c6bbbbc411f8",
+                        "name": "Fault Mask",
+                        "type": "HTTP_AGENT",
+                        "key": "bvmonitoring.sys.faultmask",
+                        "delay": "5m",
+                        "history": "90d",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.sys.faultmask"
+                                ]
+                            }
+                        ],
+                        "timeout": "3s",
+                        "url": "{$ADDRESS}",
+                        "tags": [
+                            {
+                                "tag": "application",
+                                "value": "system"
+                            },
+                            {
+                                "tag": "Application",
+                                "value": "System information"
+                            },
+                            {
+                                "tag": "class",
+                                "value": "IOT"
+                            }
+                        ],
+                        "triggers": [
+                            {
+                                "uuid": "0362cb717d8e4b96b5d9380ffaa18bba",
+                                "expression": "change(/IOT BVMonitoring v1.0 Environment Monitoring BV Grupa/bvmonitoring.sys.faultmask)<>0",
+                                "name": "Fault code changed",
+                                "priority": "INFO"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "651a9c9416fa4725b96ccc5b61696f33",
+                        "name": "Fault time",
+                        "type": "HTTP_AGENT",
+                        "key": "bvmonitoring.sys.faulttime",
+                        "delay": "5m",
+                        "history": "90d",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.sys.faulttime"
+                                ]
+                            }
+                        ],
+                        "timeout": "3s",
+                        "url": "{$ADDRESS}",
+                        "tags": [
+                            {
+                                "tag": "application",
+                                "value": "system"
+                            },
+                            {
+                                "tag": "Application",
+                                "value": "System information"
+                            },
+                            {
+                                "tag": "class",
+                                "value": "IOT"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "2d96f160ceb843aa98f29020e67092be",
+                        "name": "Last request ms ago",
+                        "type": "HTTP_AGENT",
+                        "key": "bvmonitoring.sys.requestago",
+                        "delay": "3m",
+                        "history": "90d",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.sys.requestago"
+                                ]
+                            }
+                        ],
+                        "timeout": "3s",
+                        "url": "{$ADDRESS}",
+                        "tags": [
+                            {
+                                "tag": "application",
+                                "value": "system"
+                            },
+                            {
+                                "tag": "Application",
+                                "value": "System information"
+                            },
+                            {
+                                "tag": "class",
+                                "value": "IOT"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "63bc799402584901ba7ae0c32c8a757d",
+                        "name": "Reset Reason",
+                        "type": "HTTP_AGENT",
+                        "key": "bvmonitoring.sys.resetreason",
+                        "delay": "5m",
+                        "history": "90d",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.sys.resetreason"
+                                ]
+                            }
+                        ],
+                        "timeout": "3s",
+                        "url": "{$ADDRESS}",
+                        "tags": [
+                            {
+                                "tag": "application",
+                                "value": "system"
+                            },
+                            {
+                                "tag": "Application",
+                                "value": "System information"
+                            },
+                            {
+                                "tag": "class",
+                                "value": "IOT"
+                            }
+                        ],
+                        "triggers": [
+                            {
+                                "uuid": "8bb1827a773b46709a5f61dd252dd38f",
+                                "expression": "change(/IOT BVMonitoring v1.0 Environment Monitoring BV Grupa/bvmonitoring.sys.resetreason)<>0",
+                                "name": "Reboot reason changed",
+                                "priority": "INFO"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "0beb35751ed348d18e60a67068e4cf6b",
+                        "name": "Total faults",
+                        "type": "HTTP_AGENT",
+                        "key": "bvmonitoring.sys.totalfaults",
+                        "delay": "5m",
+                        "history": "90d",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.sys.totalfaults"
+                                ]
+                            }
+                        ],
+                        "timeout": "3s",
+                        "url": "{$ADDRESS}",
+                        "tags": [
+                            {
+                                "tag": "application",
+                                "value": "system"
+                            },
+                            {
+                                "tag": "Application",
+                                "value": "System information"
+                            },
+                            {
+                                "tag": "class",
+                                "value": "IOT"
+                            }
+                        ],
+                        "triggers": [
+                            {
+                                "uuid": "dfac3a4472ef4ede92b2f930b4af74b6",
+                                "expression": "change(/IOT BVMonitoring v1.0 Environment Monitoring BV Grupa/bvmonitoring.sys.totalfaults)>0",
+                                "name": "Fault detected",
+                                "priority": "AVERAGE"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "0f37babb92f34cd58c55c3de7b4170f7",
+                        "name": "System Uptime",
+                        "type": "HTTP_AGENT",
+                        "key": "bvmonitoring.sys.uptime",
+                        "delay": "5m",
+                        "history": "90d",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.sys.uptime"
+                                ]
+                            }
+                        ],
+                        "timeout": "3s",
+                        "url": "{$ADDRESS}",
+                        "tags": [
+                            {
+                                "tag": "application",
+                                "value": "system"
+                            },
+                            {
+                                "tag": "Application",
+                                "value": "System information"
+                            },
+                            {
+                                "tag": "class",
+                                "value": "IOT"
+                            }
+                        ],
+                        "triggers": [
+                            {
+                                "uuid": "658a128be209402e9dece85fb590241d",
+                                "expression": "change(/IOT BVMonitoring v1.0 Environment Monitoring BV Grupa/bvmonitoring.sys.uptime)<0",
+                                "name": "Reboot detected",
+                                "priority": "WARNING",
+                                "manual_close": "YES"
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "6073298bd64b4a529e174f3000223fd1",
+                        "name": "System Board Version",
+                        "type": "HTTP_AGENT",
+                        "key": "bvmonitoring.sys.version",
+                        "delay": "1h",
+                        "history": "90d",
+                        "value_type": "TEXT",
+                        "trends": "0",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.sys.ver"
+                                ]
+                            }
+                        ],
+                        "timeout": "3s",
+                        "url": "{$ADDRESS}",
+                        "tags": [
+                            {
+                                "tag": "application",
+                                "value": "system"
+                            },
+                            {
+                                "tag": "Application",
+                                "value": "System information"
+                            },
+                            {
+                                "tag": "class",
+                                "value": "IOT"
+                            }
+                        ]
+                    }
+                ],
+                "discovery_rules": [
+                    {
+                        "uuid": "ee3fb98287294002abb461dfaba5d79b",
+                        "name": "Discover analog",
+                        "type": "HTTP_AGENT",
+                        "key": "bvmonitoring.discover.analog",
+                        "delay": "2m",
+                        "lifetime": "30d",
+                        "enabled_lifetime_type": "DISABLE_NEVER",
+                        "item_prototypes": [
+                            {
+                                "uuid": "37f29c965c5243a495a490cfc7c71220",
+                                "name": "Analog Input - {#NAME}",
+                                "type": "HTTP_AGENT",
+                                "key": "bvmonitoring.analog.input.[{#NAME}]",
+                                "delay": "2m",
+                                "history": "90d",
+                                "value_type": "FLOAT",
+                                "preprocessing": [
+                                    {
+                                        "type": "JSONPATH",
+                                        "parameters": [
+                                            "$.data.analog.{#NAME}"
+                                        ]
+                                    }
+                                ],
+                                "timeout": "10s",
+                                "url": "{$ADDRESS}",
+                                "tags": [
+                                    {
+                                        "tag": "Application",
+                                        "value": "Analog inputs"
+                                    }
+                                ]
+                            }
+                        ],
+                        "graph_prototypes": [
+                            {
+                                "uuid": "380a07c9712d4d9cb45ef3081742cd7a",
+                                "name": "Analog values",
+                                "graph_items": [
+                                    {
+                                        "sortorder": "1",
+                                        "color": "1A7C11",
+                                        "item": {
+                                            "host": "IOT BVMonitoring v1.0 Environment Monitoring BV Grupa",
+                                            "key": "bvmonitoring.analog.input.[{#NAME}]"
+                                        }
+                                    }
+                                ]
+                            }
+                        ],
+                        "timeout": "3s",
+                        "url": "http://{HOST.IP}/json",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.config.analogs"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "01b1104de49743c386334bfedee2ed23",
+                        "name": "Discover digital",
+                        "type": "HTTP_AGENT",
+                        "key": "bvmonitoring.discover.digital",
+                        "delay": "3m",
+                        "lifetime": "30d",
+                        "enabled_lifetime_type": "DISABLE_NEVER",
+                        "item_prototypes": [
+                            {
+                                "uuid": "1a46a6fb8c6247749bba7faad2547240",
+                                "name": "Digital Input - {#NAME}",
+                                "type": "HTTP_AGENT",
+                                "key": "bvmonitoring.digital.input.[{#NAME}]",
+                                "delay": "3m",
+                                "history": "90d",
+                                "preprocessing": [
+                                    {
+                                        "type": "JSONPATH",
+                                        "parameters": [
+                                            "$.data.digital.{#NAME}"
+                                        ]
+                                    }
+                                ],
+                                "timeout": "10s",
+                                "url": "{$ADDRESS}",
+                                "tags": [
+                                    {
+                                        "tag": "Application",
+                                        "value": "Digital inputs"
+                                    }
+                                ],
+                                "trigger_prototypes": [
+                                    {
+                                        "uuid": "f91d48c2a6ff4a4289d9a5f06f1b08a8",
+                                        "expression": "last(/IOT BVMonitoring v1.0 Environment Monitoring BV Grupa/bvmonitoring.digital.input.[{#NAME}])=1",
+                                        "name": "Digital Input - [{#NAME}] alarm raised",
+                                        "url": "{$ADDRESS}",
+                                        "priority": "INFO"
+                                    }
+                                ]
+                            }
+                        ],
+                        "timeout": "10s",
+                        "url": "http://{HOST.IP}/json",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.config.digitals"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "8b2b81d507df4c1bba10c6e3cea84419",
+                        "name": "Discover humidity sensors",
+                        "type": "HTTP_AGENT",
+                        "key": "bvmonitoring.discover.humiditysensors",
+                        "delay": "3m",
+                        "lifetime": "30d",
+                        "enabled_lifetime_type": "DISABLE_NEVER",
+                        "item_prototypes": [
+                            {
+                                "uuid": "75913063de034a019c16fd2922c27ba2",
+                                "name": "Humidity sensor - {#NAME}",
+                                "type": "HTTP_AGENT",
+                                "key": "bvmonitoring.humiditysensor.[{#NAME}]",
+                                "delay": "2m",
+                                "history": "90d",
+                                "value_type": "FLOAT",
+                                "preprocessing": [
+                                    {
+                                        "type": "JSONPATH",
+                                        "parameters": [
+                                            "$.data.humidity.{#NAME}"
+                                        ]
+                                    }
+                                ],
+                                "timeout": "10s",
+                                "url": "{$ADDRESS}",
+                                "tags": [
+                                    {
+                                        "tag": "Application",
+                                        "value": "Humidity sensors"
+                                    }
+                                ]
+                            }
+                        ],
+                        "graph_prototypes": [
+                            {
+                                "uuid": "072254aa7d0446f08b111b8325624f5e",
+                                "name": "Humidity DHT {#NAME}",
+                                "width": "300",
+                                "percent_left": "50",
+                                "graph_items": [
+                                    {
+                                        "color": "1A7C11",
+                                        "item": {
+                                            "host": "IOT BVMonitoring v1.0 Environment Monitoring BV Grupa",
+                                            "key": "bvmonitoring.humiditysensor.[{#NAME}]"
+                                        }
+                                    }
+                                ]
+                            }
+                        ],
+                        "timeout": "3s",
+                        "url": "http://{HOST.IP}/json",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.config.humidities"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "b985a208e615451e9b9a7f7e2c961733",
+                        "name": "Discover humidity sensors v2",
+                        "type": "HTTP_AGENT",
+                        "key": "bvmonitoring.discover.humiditysensors2",
+                        "delay": "3m",
+                        "lifetime": "30d",
+                        "enabled_lifetime_type": "DISABLE_NEVER",
+                        "timeout": "3s",
+                        "url": "http://{HOST.IP}/json",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.config.humiditys"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "9ae571d29b434a64b11dcfd6a3b3b8a3",
+                        "name": "Discover output",
+                        "type": "HTTP_AGENT",
+                        "key": "bvmonitoring.discover.output",
+                        "delay": "3m",
+                        "lifetime": "30d",
+                        "enabled_lifetime_type": "DISABLE_NEVER",
+                        "item_prototypes": [
+                            {
+                                "uuid": "9852f593b56f410cbba10534d8f487a8",
+                                "name": "Digital Output - {#NAME}",
+                                "type": "HTTP_AGENT",
+                                "key": "bvmonitoring.digital.output.[{#NAME}]",
+                                "delay": "2m",
+                                "history": "90d",
+                                "preprocessing": [
+                                    {
+                                        "type": "JSONPATH",
+                                        "parameters": [
+                                            "$.data.output.{#NAME}"
+                                        ]
+                                    }
+                                ],
+                                "timeout": "10s",
+                                "url": "{$ADDRESS}",
+                                "tags": [
+                                    {
+                                        "tag": "Application",
+                                        "value": "Outputs"
+                                    }
+                                ],
+                                "trigger_prototypes": [
+                                    {
+                                        "uuid": "6351c36f148546c1a42efbe4daee7e70",
+                                        "expression": "last(/IOT BVMonitoring v1.0 Environment Monitoring BV Grupa/bvmonitoring.digital.output.[{#NAME}])=1",
+                                        "name": "Digital Input - [{#NAME}] signal high",
+                                        "url": "{$ADDRESS}",
+                                        "priority": "INFO"
+                                    }
+                                ]
+                            }
+                        ],
+                        "timeout": "10s",
+                        "url": "http://{HOST.IP}/json",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.config.outputs"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "uuid": "56787336cf1e40c6ace155783ec0f95b",
+                        "name": "Discover thermometers",
+                        "type": "HTTP_AGENT",
+                        "key": "bvmonitoring.discover.thermometers",
+                        "delay": "3m",
+                        "lifetime": "30d",
+                        "enabled_lifetime_type": "DISABLE_NEVER",
+                        "item_prototypes": [
+                            {
+                                "uuid": "cab833189c4641d695f2206285b047cd",
+                                "name": "Thermometer - {#NAME}",
+                                "type": "HTTP_AGENT",
+                                "key": "bvmonitoring.thermometer.[{#NAME}]",
+                                "delay": "3m",
+                                "history": "90d",
+                                "value_type": "FLOAT",
+                                "units": "\u00b0C",
+                                "preprocessing": [
+                                    {
+                                        "type": "JSONPATH",
+                                        "parameters": [
+                                            "$.data.temp.{#NAME}"
+                                        ]
+                                    },
+                                    {
+                                        "type": "JAVASCRIPT",
+                                        "parameters": [
+                                            "var result = value.replace('-127','').replace('85','');\nreturn result;"
+                                        ]
+                                    },
+                                    {
+                                        "type": "JAVASCRIPT",
+                                        "parameters": [
+                                            "if (value==0){\nvar result = value.replace('0','');\nreturn result;\n}\nelse\nreturn value;"
+                                        ]
+                                    }
+                                ],
+                                "timeout": "10s",
+                                "url": "{$ADDRESS}",
+                                "tags": [
+                                    {
+                                        "tag": "Application",
+                                        "value": "Thermometers"
+                                    }
+                                ]
+                            }
+                        ],
+                        "graph_prototypes": [
+                            {
+                                "uuid": "f50b8c4970b040e5a529e862cbf02140",
+                                "name": "Temperature {#NAME}",
+                                "width": "300",
+                                "graph_items": [
+                                    {
+                                        "drawtype": "BOLD_LINE",
+                                        "color": "2E7D32",
+                                        "item": {
+                                            "host": "IOT BVMonitoring v1.0 Environment Monitoring BV Grupa",
+                                            "key": "bvmonitoring.thermometer.[{#NAME}]"
+                                        }
+                                    }
+                                ]
+                            }
+                        ],
+                        "timeout": "10s",
+                        "url": "http://{HOST.IP}/json",
+                        "preprocessing": [
+                            {
+                                "type": "JSONPATH",
+                                "parameters": [
+                                    "$.config.temps"
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "tags": [
+                    {
+                        "tag": "class",
+                        "value": "IOT"
+                    },
+                    {
+                        "tag": "IOT"
+                    },
+                    {
+                        "tag": "target",
+                        "value": "BVMonitoring"
+                    },
+                    {
+                        "tag": "target",
+                        "value": "environment"
+                    }
+                ],
+                "macros": [
+                    {
+                        "macro": "{$ADDRESS}",
+                        "value": "http://{HOST.IP1}/json"
+                    },
+                    {
+                        "macro": "{$SNMP_COMMUNITY}"
+                    }
+                ],
+                "dashboards": [
+                    {
+                        "uuid": "f56ffc56a33240d1885e149f2aa55091",
+                        "name": "Environment Monitoring",
+                        "pages": [
+                            {
+                                "widgets": [
+                                    {
+                                        "type": "graph",
+                                        "width": "36",
+                                        "height": "6",
+                                        "fields": [
+                                            {
+                                                "type": "GRAPH",
+                                                "name": "graphid",
+                                                "value": {
+                                                    "host": "IOT BVMonitoring v1.0 Environment Monitoring BV Grupa",
+                                                    "name": "Faults"
+                                                }
+                                            },
+                                            {
+                                                "type": "STRING",
+                                                "name": "reference",
+                                                "value": "AAAEI"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "graph",
+                                        "y": "6",
+                                        "width": "36",
+                                        "height": "6",
+                                        "fields": [
+                                            {
+                                                "type": "GRAPH",
+                                                "name": "graphid",
+                                                "value": {
+                                                    "host": "IOT BVMonitoring v1.0 Environment Monitoring BV Grupa",
+                                                    "name": "Alarms and faults"
+                                                }
+                                            },
+                                            {
+                                                "type": "STRING",
+                                                "name": "reference",
+                                                "value": "AAAEJ"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "graphprototype",
+                                        "y": "12",
+                                        "width": "36",
+                                        "height": "6",
+                                        "fields": [
+                                            {
+                                                "type": "INTEGER",
+                                                "name": "columns",
+                                                "value": "1"
+                                            },
+                                            {
+                                                "type": "GRAPH_PROTOTYPE",
+                                                "name": "graphid",
+                                                "value": {
+                                                    "host": "IOT BVMonitoring v1.0 Environment Monitoring BV Grupa",
+                                                    "name": "Humidity DHT {#NAME}"
+                                                }
+                                            },
+                                            {
+                                                "type": "STRING",
+                                                "name": "reference",
+                                                "value": "AAAEL"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "graphprototype",
+                                        "y": "18",
+                                        "width": "36",
+                                        "height": "6",
+                                        "fields": [
+                                            {
+                                                "type": "INTEGER",
+                                                "name": "columns",
+                                                "value": "1"
+                                            },
+                                            {
+                                                "type": "ITEM_PROTOTYPE",
+                                                "name": "itemid",
+                                                "value": {
+                                                    "host": "IOT BVMonitoring v1.0 Environment Monitoring BV Grupa",
+                                                    "key": "bvmonitoring.digital.input.[{#NAME}]"
+                                                }
+                                            },
+                                            {
+                                                "type": "STRING",
+                                                "name": "reference",
+                                                "value": "AAAEM"
+                                            },
+                                            {
+                                                "type": "INTEGER",
+                                                "name": "source_type",
+                                                "value": "3"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "graphprototype",
+                                        "y": "24",
+                                        "width": "36",
+                                        "height": "6",
+                                        "fields": [
+                                            {
+                                                "type": "INTEGER",
+                                                "name": "columns",
+                                                "value": "1"
+                                            },
+                                            {
+                                                "type": "ITEM_PROTOTYPE",
+                                                "name": "itemid",
+                                                "value": {
+                                                    "host": "IOT BVMonitoring v1.0 Environment Monitoring BV Grupa",
+                                                    "key": "bvmonitoring.analog.input.[{#NAME}]"
+                                                }
+                                            },
+                                            {
+                                                "type": "STRING",
+                                                "name": "reference",
+                                                "value": "AAAEN"
+                                            },
+                                            {
+                                                "type": "INTEGER",
+                                                "name": "source_type",
+                                                "value": "3"
+                                            }
+                                        ]
+                                    },
+                                    {
+                                        "type": "graph",
+                                        "x": "36",
+                                        "y": "6",
+                                        "width": "36",
+                                        "height": "6",
+                                        "fields": [
+                                            {
+                                                "type": "ITEM",
+                                                "name": "itemid",
+                                                "value": {
+                                                    "host": "IOT BVMonitoring v1.0 Environment Monitoring BV Grupa",
+                                                    "key": "bvmonitoring.sys.uptime"
+                                                }
+                                            },
+                                            {
+                                                "type": "STRING",
+                                                "name": "reference",
+                                                "value": "AAAEK"
+                                            },
+                                            {
+                                                "type": "INTEGER",
+                                                "name": "source_type",
+                                                "value": "1"
+                                            }
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ],
+        "graphs": [
+            {
+                "uuid": "2abbe4f2b83d48918c5a2f26600cac2c",
+                "name": "Alarms and faults",
+                "width": "300",
+                "graph_items": [
+                    {
+                        "color": "FF8000",
+                        "item": {
+                            "host": "IOT BVMonitoring v1.0 Environment Monitoring BV Grupa",
+                            "key": "bvmonitoring.sys.alarms"
+                        }
+                    },
+                    {
+                        "sortorder": "1",
+                        "color": "F63100",
+                        "item": {
+                            "host": "IOT BVMonitoring v1.0 Environment Monitoring BV Grupa",
+                            "key": "bvmonitoring.sys.currentfaults"
+                        }
+                    }
+                ]
+            },
+            {
+                "uuid": "7fc3b2526bde448fa8dbe5d3f327ca85",
+                "name": "Faults",
+                "width": "300",
+                "graph_items": [
+                    {
+                        "color": "F63100",
+                        "item": {
+                            "host": "IOT BVMonitoring v1.0 Environment Monitoring BV Grupa",
+                            "key": "bvmonitoring.sys.currentfaults"
+                        }
+                    },
+                    {
+                        "sortorder": "1",
+                        "color": "6D4C41",
+                        "yaxisside": "RIGHT",
+                        "item": {
+                            "host": "IOT BVMonitoring v1.0 Environment Monitoring BV Grupa",
+                            "key": "bvmonitoring.sys.totalfaults"
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+}
